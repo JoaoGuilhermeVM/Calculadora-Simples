@@ -25,7 +25,11 @@ namespace Calculadora
                 double num2 = Convert.ToDouble(Console.ReadLine());
 
                 Console.WriteLine("Escolha a operação desejada (1 - Soma, 2 - Subtração, 3 - Multiplicação, 4 - Divisão): ");
-                double opcao = Convert.ToDouble(Console.ReadLine());
+                double opcao;
+                while (!double.TryParse(Console.ReadLine(), out opcao))
+                {
+                    Console.WriteLine("Opção inválida! Digite novamente.");
+                }
 
                 switch (opcao)
                 {
@@ -42,8 +46,16 @@ namespace Calculadora
                         Console.WriteLine("O resultado da multiplicação é: " + multiplicacao.ToString("F2"));
                         break;
                     case 4:
-                        divisao = num1 / num2;
-                        Console.WriteLine("O resultado da divisão é: " + divisao.ToString("F2"));
+                        if (num2 == 0)
+                        {
+                            Console.WriteLine("Erro: Divisão por zero não é permitida.");
+                            break;
+                        }
+                        else
+                        {
+                            divisao = num1 / num2;
+                            Console.WriteLine("O resultado da divisão é: " + divisao.ToString("F2"));
+                        }
                         break;
                     default:
                         Console.WriteLine("Opção inválida!");
